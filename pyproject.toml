@@ -11,7 +11,7 @@ license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.9"
 authors = [{ name = "Apex Vanguard Dynamics LLC", email = "support@metatraderapi.net" }]
-keywords = ["metatrader", "mt4", "mt5", "trading", "api", "websocket", "sdk"]
+keywords = ["metatrader", "metatrader-api", "metatrader4", "metatrader5", "mt4", "mt5", "mt4-api", "mt5-api", "forex", "trading", "algorithmic-trading", "trading-bot", "rest-api", "websocket", "sdk", "python", "asyncio"]
 classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
@@ -37,9 +37,13 @@ dependencies = [
 dev = ["pytest>=7", "ruff>=0.4", "build>=1.0"]
 
 [project.urls]
-Homepage = "https://www.metatraderapi.net"
+Homepage = "https://www.metatraderapi.net/sdks/"
 Documentation = "https://www.metatraderapi.net/docs/quickstart.md"
+"API reference" = "https://app.metatraderapi.net/docs"
 "LLM docs" = "https://www.metatraderapi.net/llms.txt"
+Repository = "https://github.com/metatraderapi-dev/metatraderapi-python"
+Issues = "https://github.com/metatraderapi-dev/metatraderapi-python/issues"
+Changelog = "https://github.com/metatraderapi-dev/metatraderapi-python/blob/main/CHANGELOG.md"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/metatraderapi"]
