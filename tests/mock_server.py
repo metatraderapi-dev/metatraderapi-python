@@ -155,6 +155,23 @@ def _mgmt_auth(req: Request) -> Optional[Reply]:
     return None
 
 
+# GET /v1/pricing-tiers as the gateway answers since the 2026-10-28 EUR switch:
+# `unit`/`privateHosting` are in `currency`; `unitUsd`/`privateHostingUsd` stay for old clients.
+PRICING_TIERS: Dict[str, Any] = {
+    "currency": "EUR",
+    "unit": "seat/billing month",
+    "mode": "graduated",
+    "privateHosting": 16,
+    "privateHostingUsd": 16,
+    "tiers": [
+        {"minSeats": 1, "unit": 12, "unitUsd": 12},
+        {"minSeats": 6, "unit": 11.5, "unitUsd": 11.5},
+        {"minSeats": 46, "unit": 8, "unitUsd": 8},
+        {"minSeats": 251, "unit": 7, "unitUsd": 7},
+    ],
+}
+
+
 def _default(req: Request) -> Reply:
     p = req.path
     if p == "/Ping":
@@ -299,6 +316,8 @@ def _default(req: Request) -> Reply:
         )
     if p in ("/v1/seat-capacity/buy", "/v1/seat-capacity/release"):
         return Reply(200, {"ok": True})
+    if p == "/v1/pricing-tiers":
+        return Reply(200, PRICING_TIERS)
     return Reply(404, dict(FASTIFY_404, message=f"Route {req.method}:{p} not found"))
 
 
@@ -397,7 +416,9 @@ class MockAPI:
     def _reply(self, req: Request) -> Reply:
         with self._lock:
             self.requests.append(req)
-        if req.path.startswith("/v1/") and req.path != "/v1/pricing-tiers":
+        if req.path == "/v1/pricing-tiers":
+            denied = None  # public on the gateway, no key needed
+        elif req.path.startswith("/v1/"):
             denied = _mgmt_auth(req)
         else:
             denied = _classic_auth(req)
