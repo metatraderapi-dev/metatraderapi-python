@@ -1,0 +1,30 @@
+site_name: metatraderapi Python SDK
+site_url: https://metatraderapi.readthedocs.io/
+site_description: Official Python SDK for the metatraderapi.net MT4/MT5 REST and WebSocket API.
+repo_url: https://github.com/metatraderapi-dev/metatraderapi-python
+edit_uri: blob/main/docs/
+copyright: metatraderapi.net
+theme:
+  name: material
+  features: [navigation.sections, content.code.copy, search.suggest]
+nav:
+  - Overview: index.md
+  - Authentication: authentication.md
+  - Orders: orders.md
+  - Reading data: reading-data.md
+  - Retries: retries.md
+  - Stream (WebSocket): stream.md
+  - Provisioning: provisioning.md
+  - Errors: errors.md
+  - API reference: reference.md
+  - Development: development.md
+  - REST API docs: https://app.metatraderapi.net/docs
+  - MT5 API overview: https://www.metatraderapi.net/mt5-api/
+markdown_extensions: [admonition, tables, toc, pymdownx.highlight, pymdownx.superfences]
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [src]
+          options: {show_source: false, members_order: source, docstring_style: google, show_root_heading: true}
