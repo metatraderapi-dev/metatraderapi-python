@@ -37,8 +37,8 @@ dependencies = [
 dev = ["pytest>=7", "ruff>=0.4", "build>=1.0"]
 
 [project.urls]
-Homepage = "https://www.metatraderapi.net/sdks/"
-Documentation = "https://www.metatraderapi.net/docs/quickstart.md"
+Homepage = "https://www.metatraderapi.net/docs/"
+Documentation = "https://www.metatraderapi.net/docs/quickstart/"
 "API reference" = "https://app.metatraderapi.net/docs"
 "LLM docs" = "https://www.metatraderapi.net/llms.txt"
 Repository = "https://github.com/metatraderapi-dev/metatraderapi-python"
